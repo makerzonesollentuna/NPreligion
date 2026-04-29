@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Religionskunskap åk 9 – Övningssida inför nationellt prov</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#f5f3ef;color:#1a1a1a;min-height:100vh}
+#app{max-width:640px;margin:0 auto;padding:1.5rem 1rem}
+h1{font-size:26px;font-weight:normal;margin:0 0 6px}
+button{font-family:Georgia,serif;cursor:pointer}
+textarea{font-family:Georgia,serif}
+a{color:#0f6e56;text-decoration:none}
+a:hover{text-decoration:underline}
+
+.card{background:#fff;border:1px solid #ddd;border-radius:10px;padding:1.25rem;margin-bottom:14px}
+.pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:12px;font-family:Georgia,serif;white-space:nowrap}
+.pill-blue{background:#e6f1fb;border:1px solid #b5d4f4;color:#0c447c}
+.pill-amber{background:#faeeda;border:1px solid #fac775;color:#854f0b}
+
+.ctx-box{background:#fdf8f0;border:1px solid #d3c4a8;border-left:5px solid #ba7517;border-radius:0 8px 8px 0;padding:16px 18px;margin-bottom:18px}
+.ctx-label{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#854f0b;font-weight:bold;margin-bottom:10px}
+.ctx-text{font-size:13px;line-height:1.8;white-space:pre-wrap;color:#1a1a1a}
+
+.progress-bar{height:5px;background:#e8e6e0;border-radius:3px;margin-bottom:18px;overflow:hidden}
+.progress-fill{height:100%;background:#0f6e56;border-radius:3px;transition:width .4s}
+
+.opt-btn{width:100%;padding:11px 14px;text-align:left;font-size:14px;font-family:Georgia,serif;background:#fff;border:1px solid #ccc;border-radius:8px;color:#1a1a1a;display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.opt-btn:hover:not(:disabled){background:#f5f5f3;border-color:#aaa}
+.opt-btn:disabled{cursor:default}
+.opt-btn.correct{background:#eaf3de;border:2px solid #9fe1cb;color:#085041}
+.opt-btn.wrong{background:#fcebeb;border:2px solid #f7c1c1;color:#791f1f}
+.opt-circle{width:24px;height:24px;border-radius:50%;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;margin-top:1px}
+
+.feedback-box{padding:12px 14px;border-radius:8px;margin-top:4px}
+.feedback-correct{background:#eaf3de;border:1px solid #9fe1cb}
+.feedback-wrong{background:#fcebeb;border:1px solid #f7c1c1}
+.feedback-title{font-weight:bold;font-size:13px;margin-bottom:4px}
+.feedback-explain{font-size:13px;color:#555;line-height:1.5}
+
+.btn-primary{width:100%;padding:13px;font-size:15px;font-family:Georgia,serif;background:#085041;color:#fff;border:none;border-radius:8px;margin-top:12px}
+.btn-secondary{width:100%;padding:10px;font-size:13px;font-family:Georgia,serif;background:#f5f5f3;color:#1a1a1a;border:1px solid #ccc;border-radius:8px;margin-bottom:8px}
+.btn-mode{width:100%;padding:10px 14px;text-align:left;font-size:14px;font-family:Georgia,serif;background:#f9f9f7;border:1px solid #ddd;border-radius:8px;margin-bottom:8px}
+.btn-mode.active{background:#eaf3de;border:2px solid #9fe1cb;color:#085041}
+.cat-btn{padding:4px 10px;font-size:12px;border-radius:14px;border:1px solid #ccc;background:#f5f5f3;color:#555;margin:3px}
+.cat-btn.active{border:2px solid #9fe1cb;background:#eaf3de;color:#085041}
+
+.note-box{background:#faeeda;border:1px solid #fac775;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:#854f0b;white-space:pre-wrap;line-height:1.6}
+.crit-box{background:#fff;border:1px solid #ddd;border-left:5px solid #0f6e56;border-radius:0 8px 8px 0;padding:14px 16px;margin-bottom:14px}
+.crit-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#0f6e56;font-weight:bold;margin-bottom:8px}
+.crit-text{font-size:13px;line-height:1.8;white-space:pre-wrap;color:#1a1a1a}
+
+.ex-btn{flex:1;padding:9px 4px;font-size:13px;font-family:Georgia,serif;background:#fff;color:#444;border:1px solid #ccc;border-radius:8px}
+.ex-btn.active-E{background:#faeeda;border:2px solid #fac775;color:#854f0b}
+.ex-btn.active-C{background:#e6f1fb;border:2px solid #b5d4f4;color:#0c447c}
+.ex-btn.active-A{background:#eaf3de;border:2px solid #9fe1cb;color:#085041}
+.ex-box{border-radius:8px;padding:14px 16px;margin-top:8px}
+.ex-box-E{background:#faeeda;border:1px solid #fac775}
+.ex-box-C{background:#e6f1fb;border:1px solid #b5d4f4}
+.ex-box-A{background:#eaf3de;border:1px solid #9fe1cb}
+.ex-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:bold;margin-bottom:8px}
+.ex-label-E{color:#854f0b}
+.ex-label-C{color:#0c447c}
+.ex-label-A{color:#085041}
+.ex-text{font-size:13px;line-height:1.8;white-space:pre-wrap;color:#1a1a1a}
+
+.grade-btn{flex:1;padding:10px 4px;font-size:13px;font-family:Georgia,serif;background:#fff;color:#333;border:1px solid #ccc;border-radius:8px}
+.my-answer-box{background:#f3f3f1;border-radius:8px;padding:10px 14px;margin-bottom:14px}
+.my-answer-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#888;margin-bottom:6px}
+.my-answer-text{font-size:13px;line-height:1.6;color:#1a1a1a;font-style:italic}
+
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.5rem}
+.stat-card{border-radius:8px;padding:12px;text-align:center}
+.stat-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.stat-value{font-size:22px;font-weight:bold}
+.stat-green{background:#eaf3de;color:#085041}
+.stat-red{background:#fcebeb;color:#791f1f}
+.stat-blue{background:#e6f1fb;color:#0c447c}
+
+.review-item{background:#fff;border-radius:8px;padding:10px 12px;margin-bottom:6px;display:flex;gap:8px;align-items:flex-start}
+.review-open{background:#fdf8f0;border-left:3px solid #ba7517;border-radius:0 8px 8px 0;padding:10px 12px;margin-bottom:6px}
+.review-open-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#854f0b;margin-bottom:4px}
+
+.result-badge{display:inline-flex;align-items:center;justify-content:center;width:78px;height:78px;border-radius:50%;margin-bottom:12px}
+.result-badge-A{background:#eaf3de;border:2px solid #9fe1cb;color:#085041}
+.result-badge-B{background:#e6f1fb;border:2px solid #b5d4f4;color:#0c447c}
+.result-badge-C{background:#faeeda;border:2px solid #fac775;color:#854f0b}
+.result-badge-EF{background:#fcebeb;border:2px solid #f7c1c1;color:#791f1f}
+
+.footer{margin-top:2rem;padding-top:1.25rem;border-top:1px solid #ddd;text-align:center}
+.footer p{font-size:13px;color:#888;line-height:1.7;margin-bottom:6px}
+
+.two-btn{display:flex;gap:8px}
+.two-btn button{flex:1;padding:12px;font-size:14px;font-family:Georgia,serif;border-radius:8px}
+textarea.answer-field{width:100%;min-height:170px;font-size:14px;font-family:Georgia,serif;padding:12px;border-radius:8px;border:2px solid #aaa;background:#fff;color:#1a1a1a;resize:vertical;line-height:1.7;display:block}
+textarea.answer-field:focus{outline:none;border-color:#0f6e56}
+.char-count{display:flex;justify-content:space-between;font-size:12px;color:#888;margin:6px 0 14px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ── QUESTIONS ────────────────────────────────────────────────────────────────
+const QS = [
+  {id:1,del:"A",cat:"Världsreligioner – fakta",type:"mc",q:"Vad heter den heliga boken inom islam?",opts:["Bibeln","Koranen","Torah","Vedas"],correct:1,explain:"Koranen anses vara Guds direkta ord, uppenbarad för profeten Muhammed på arabiska."},
+  {id:2,del:"A",cat:"Världsreligioner – fakta",type:"mc",q:"Hur många gånger om dagen ska muslimer be?",opts:["3","5","7","1"],correct:1,explain:"Bönen (salah) är en av islams fem pelare och utförs fem gånger dagligen."},
+  {id:3,del:"A",cat:"Världsreligioner – fakta",type:"mc",q:"Vem grundade buddhismen?",opts:["Muhammed","Abraham","Siddharta Gautama","Jesus"],correct:2,explain:"Siddharta Gautama nådde upplysning och blev Buddha – den upplyste."},
+  {id:4,del:"A",cat:"Världsreligioner – fakta",type:"mc",q:"Vilken hinduistisk gud anses vara skaparen av världen?",opts:["Vishnu","Shiva","Ganesha","Brahma"],correct:3,explain:"Brahma är skaparguden i hinduismens trimurti (Brahma–Vishnu–Shiva)."},
+  {id:5,del:"A",cat:"Världsreligioner – fakta",type:"mc",q:"Vilken flod anses helig inom hinduismen?",opts:["Nilen","Eufrat","Indus","Ganges"],correct:3,explain:"Ganges anses helig och ett bad i den kan rena själen."},
+  {id:6,del:"A",cat:"Världsreligioner – fakta",type:"mc",q:"Vad kallas det buddhistiska tillståndet av befrielse från lidande?",opts:["Karma","Dharma","Nirvana","Moksha"],correct:2,explain:"Nirvana är buddhismens slutliga mål – befrielse från lidande och begär."},
+  {id:7,del:"A",cat:"Världsreligioner – fakta",type:"mc",q:"Vad kallas den judiska vilodagen?",opts:["Ramadan","Chanukka","Sabbat","Pesach"],correct:2,explain:"Sabbaten firas från fredag kväll till lördag kväll och är en helig vilodag."},
+  {id:8,del:"A",cat:"Världsreligioner – fakta",type:"mc",q:"Vilken högtid firas av muslimer när ramadan-fastan är slut?",opts:["Id al-Adha","Id al-Fitr","Diwali","Vesak"],correct:1,explain:"Id al-Fitr firas för att fastan upphör."},
+  {id:9,del:"A",cat:"Världsreligioner – fakta",type:"mc",q:"Vad är karma inom hinduism och buddhism?",opts:["En gud","En helig plats","Lagen att handlingar påverkar framtida liv","En helig text"],correct:2,explain:"Karma innebär att goda handlingar leder till ett bättre nästa liv."},
+  {id:10,del:"A",cat:"Världsreligioner – fakta",type:"mc",q:"Vad kallas vallfärden till Mecka inom islam?",opts:["Ramadan","Hajj","Jihad","Zakat"],correct:1,explain:"Hajj är vallfärden till Mecka och en av islams fem pelare."},
+  {id:11,del:"A",cat:"Världsreligioner – fakta",type:"mc",q:"Vilken judisk högtid minns befrielsen ur slaveriet i Egypten?",opts:["Jom Kippur","Rosh Hashana","Pesach","Chanukka"],correct:2,explain:"Pesach (påsk) påminner om uttåget ur Egypten under Mose ledning."},
+  {id:12,del:"A",cat:"Världsreligioner – fakta",type:"mc",q:"Vad heter den buddhistiska läran om hur man lever för att nå nirvana?",opts:["De fyra ädla sanningarna","Den åttafaldiga vägen","Dharmahjulet","Treenigheten"],correct:1,explain:"Den åttafaldiga vägen är buddhismens praktiska vägledning för att nå nirvana."},
+  {id:13,del:"A",cat:"Världsreligioner – fakta",type:"mc",q:"Vad kallas den judiska böneplatsen?",opts:["Kyrka","Moské","Synagoga","Tempel"],correct:2,explain:"Synagogan är judarnas religiösa samlingshus."},
+  {id:14,del:"A",cat:"Världsreligioner – fakta",type:"mc",q:"Vad är det slutliga målet för en troende hindu?",opts:["Nirvana","Moksha – förening med Brahman","Paradiset","Upplysning"],correct:1,explain:"Moksha innebär befrielse från återfödelsens cykel och förening med Brahman."},
+  {id:15,del:"A",cat:"Världsreligioner – fakta",type:"mc",q:"Varför är många hinduer vegetarianer?",opts:["Det krävs i Vedas","Man ska respektera allt liv (ahimsa)","Det krävs för moksha","Det är Brahmas befallning"],correct:1,explain:"Ahimsa (icke-skadande) är ett centralt begrepp – man ska respektera allt liv."},
+  {id:16,del:"A",cat:"Världsreligioner – fakta",type:"mc",q:"Chanukka är en högtid inom…",opts:["Hinduism","Islam","Judendom","Kristendom"],correct:2,explain:"Chanukka (ljushögtiden) minns återinvigningen av templet i Jerusalem."},
+  {id:17,del:"A",cat:"Världsreligioner – fakta",type:"mc",q:"Vilken kristen högtid firas till minne av Jesu uppståndelse?",opts:["Jul","Pingst","Påsk","Allhelgona"],correct:2,explain:"Påsk firas till minne av Jesu död och uppståndelse."},
+  {id:18,del:"A",cat:"Världsreligioner – fakta",type:"mc",q:"Vilken religiös ledare leder gudstjänsten i en moské?",opts:["Präst","Rabbin","Imam","Munk"],correct:2,explain:"Imamen leder bönen i moskén."},
+  {id:19,del:"A",cat:"Världsreligioner – fakta",type:"mc",q:"Vilken hinduisk högtid kallas 'ljusets festival'?",opts:["Holi","Diwali","Vesak","Navratri"],correct:1,explain:"Diwali firas för att hedra gudinnan Lakshmi och markerar segern av ljus över mörker."},
+  {id:20,del:"A",cat:"Världsreligioner – fakta",type:"mc",q:"Vad kallas islams trosbekännelse (den första pelaren)?",opts:["Shahada","Zakat","Sawm","Hajj"],correct:0,explain:"Shahadan – 'Det finns ingen gud utom Allah och Muhammed är hans profet' – är islams första pelare."},
+  {id:21,del:"A",cat:"Religiösa samband",type:"mc",q:"Inom islam vallfärdar man till Mecka för att…",opts:["Fastan ska upphöra","Besöka den heliga byggnaden Kaba","Rena själen","Bekräfta sin tro"],correct:1,explain:"Kaba är den heliga byggnad som muslimer vänder sig mot i bönen och besöker vid hajj."},
+  {id:22,del:"A",cat:"Religiösa samband",type:"mc",q:"Inom kristendomen konfirmeras man för att…",opts:["Rena själen","Nå upplysning","Bekräfta sin tro","Fira Jesu återuppståndelse"],correct:2,explain:"Konfirmationen är en bekräftelse av dopets löften och av den kristna tron."},
+  {id:23,del:"A",cat:"Religiösa samband",type:"mc",q:"Inom hinduism badar man i Ganges för att…",opts:["Nå nirvana","Rena själen","Bekräfta sin tro","Hedra Ganesha"],correct:1,explain:"Ett bad i Ganges anses rena hinduer på ett spirituellt plan."},
+  {id:24,del:"A",cat:"Religiösa samband",type:"mc",q:"Inom judendom firar man chanukka för att…",opts:["Minnas befrielsen från Egypten","Fastan upphör","Uppmärksamma återuppbyggnaden av templet i Jerusalem","Minnas Moses"],correct:2,explain:"Chanukka minns återinvigningen av templet i Jerusalem."},
+  {id:25,del:"A",cat:"Religiösa samband",type:"mc",q:"Inom buddhism följer man den åttafaldiga vägen för att…",opts:["Rena själen","Nå nirvana och slippa lidandet","Hedra gudar","Leva i rätt kast"],correct:1,explain:"Den åttafaldiga vägen är vägledningen för att nå nirvana."},
+  {id:26,del:"A",cat:"Religiösa samband",type:"mc",q:"Inom judendom firar man Jom Kippur för att…",opts:["Fastan upphör","Minnas Mose","Be om förlåtelse för sina synder","Minnas templets återuppbyggnad"],correct:2,explain:"Jom Kippur är judendomens heligaste dag – en faste- och försoningsdag."},
+  {id:30,del:"A",cat:"Gudstro och livsåskådning",type:"mc",q:"'Allah Akbar' används i bönen inom…",opts:["Kristendomen","Islam","Judendomen","Hinduismen"],correct:1,explain:"Allahu Akbar (Gud är störst) är en central fras i islamisk bön."},
+  {id:31,del:"A",cat:"Gudstro och livsåskådning",type:"mc",q:"'Brahma är guden som skapade världen' – vilken religion?",opts:["Islam","Kristendom","Hinduism","Buddhism"],correct:2,explain:"Brahma är skaparguden i hinduismens trimurti."},
+  {id:32,del:"A",cat:"Gudstro och livsåskådning",type:"mc",q:"'Jag tror inte att det finns någon gud som kan påverka mitt liv' – stämmer med…",opts:["Kristendom och islam","Buddhism och sekulär humanism","Hinduism och judendom","Islam och judendom"],correct:1,explain:"Buddhism saknar skapargud och sekulär humanism är ateistisk/agnostisk."},
+  {id:33,del:"A",cat:"Gudstro och livsåskådning",type:"mc",q:"'Min religion kan kallas både monoteistisk och polyteistisk' – vilken?",opts:["Islam","Kristendom","Judendom","Hinduism"],correct:3,explain:"Hinduism har ett enda Brahman men tillber också många gudsformer."},
+  {id:34,del:"A",cat:"Gudstro och livsåskådning",type:"mc",q:"'Jag säger Herren för att undvika att uttala Guds namn' – vilken religion?",opts:["Islam","Kristendom","Judendom","Hinduism"],correct:2,explain:"I judendomen undviker man att uttala JHVH och säger Adonai (Herren) eller HaShem."},
+  {id:35,del:"A",cat:"Gudstro och livsåskådning",type:"mc",q:"'Min gud kan uppenbara sig som den heliga anden' – vilken?",opts:["Islam","Kristendom","Judendom","Hinduism"],correct:1,explain:"Den heliga anden ingår i kristendomens treenighet."},
+  {id:36,del:"A",cat:"Gudstro och livsåskådning",type:"mc",q:"'Den heliga texten bör inte översättas från arabiska' – vilken religion?",opts:["Judendom","Kristendom","Islam","Hinduism"],correct:2,explain:"Koranen anses vara Guds direkta ord på arabiska."},
+  {id:37,del:"A",cat:"Gudstro och livsåskådning",type:"mc",q:"'Gud/gudar har tagit mänsklig form' – stämmer med…",opts:["Islam och judendom","Kristendom och hinduism","Buddhism och sekulär humanism","Judendom och kristendom"],correct:1,explain:"I kristendomen tog Gud mänsklig form som Jesus; i hinduismen kan gudar ta avatarer."},
+  {id:38,del:"A",cat:"Gudstro och livsåskådning",type:"mc",q:"'FN:s mänskliga rättigheter är viktigare än religiösa texter' – vilken livsåskådning?",opts:["Islam","Kristendom","Sekulär humanism","Hinduism"],correct:2,explain:"Sekulär humanism sätter mänskliga rättigheter och förnuft framför religiösa texter."},
+  {id:40,del:"A",cat:"Kristendom – inriktningar",type:"mc",q:"Vilken kristen inriktning har påven som högste ledare?",opts:["Protestantism","Ortodoxa kyrkan","Katolska kyrkan","Pingstkyrkan"],correct:2,explain:"Påven i Rom är den katolska kyrkans överhuvud."},
+  {id:41,del:"A",cat:"Kristendom – inriktningar",type:"mc",q:"Vem startade reformationen på 1500-talet?",opts:["Johannes Döparen","Martin Luther","Paulus","Thomas av Aquino"],correct:1,explain:"Martin Luther publicerade 1517 sina 95 teser och startade reformationen."},
+  {id:42,del:"A",cat:"Kristendom – inriktningar",type:"mc",q:"Hur många sakrament erkänner den katolska kyrkan?",opts:["2","5","7","12"],correct:2,explain:"Sju sakrament: dop, konfirmation, eukaristin, bikt, sjukas smörjelse, vigsel och prästvigning."},
+  {id:43,del:"A",cat:"Kristendom – inriktningar",type:"mc",q:"Vilken inriktning tillhör Svenska kyrkan?",opts:["Katolsk","Ortodox","Protestantisk","Evangelikal"],correct:2,explain:"Svenska kyrkan är en protestantisk (luthersk) kyrka."},
+  {id:44,del:"A",cat:"Kristendom – inriktningar",type:"mc",q:"'Jesus är Messias' – stämmer med…",opts:["Enbart katolicism","Enbart protestantism","Båda protestantisk och katolsk","Ingen av dem"],correct:2,explain:"Att Jesus är Kristus (Messias) är grundläggande för alla kristna inriktningar."},
+  {id:45,del:"A",cat:"Kristendom – inriktningar",type:"mc",q:"Martin Luther är en viktig person inom…",opts:["Enbart katolicism","Enbart protestantism","Båda","Ingen av dem"],correct:1,explain:"Martin Luther grundade protestantismen och förkastades av den katolska kyrkan."},
+  {id:46,del:"A",cat:"Kristendom – inriktningar",type:"mc",q:"Vad innebär celibat för katolska präster?",opts:["Daglig bön fem gånger","Att leva utan partner/sexuella relationer","Fasta en gång i veckan","Vallfärd till Jerusalem"],correct:1,explain:"Katolska präster är celibatärer. Protestantiska präster kan däremot gifta sig."},
+  {id:47,del:"A",cat:"Kristendom – inriktningar",type:"mc",q:"Kyrkomötet beslutade 1958 att tillåta kvinnliga präster inom…",opts:["Katolska kyrkan","Ortodoxa kyrkan","Svenska kyrkan","Pingstkyrkan"],correct:2,explain:"Beslutet grundades på en religiös övertygelse om att kyrkans anställningar ska vara öppna för alla oavsett kön."},
+  {id:50,del:"A",cat:"Mose och Muhammed",type:"mc",q:"'Var han en profet?' – Mose, Muhammed eller båda?",opts:["Enbart Mose","Enbart Muhammed","Båda","Ingen"],correct:2,explain:"Både Mose och Muhammed betraktas som Guds profeter i sina respektive traditioner."},
+  {id:51,del:"A",cat:"Mose och Muhammed",type:"mc",q:"'Befriade sitt folk från slaveri i Egypten' – vem?",opts:["Mose","Muhammed","Båda","Ingen"],correct:0,explain:"Mose ledde israeliterna ut ur Egypten – berättat i Exodus (2 Mosebok)."},
+  {id:52,del:"A",cat:"Mose och Muhammed",type:"mc",q:"'Mottog de tio budorden av Gud' – vem?",opts:["Mose","Muhammed","Båda","Ingen"],correct:0,explain:"Mose mottog de tio budorden på berget Sinai, enligt Torah."},
+  {id:53,del:"A",cat:"Mose och Muhammed",type:"mc",q:"'Utvandrade till Medina' – vem?",opts:["Mose","Muhammed","Båda","Ingen"],correct:1,explain:"Muhammeds hijra (utvandring) till Medina år 622 e.Kr. är islams kalenders startpunkt."},
+  {id:54,del:"A",cat:"Mose och Muhammed",type:"mc",q:"'Nådde Nirvana' – stämmer med vem?",opts:["Mose","Muhammed","Båda","Ingen – nirvana tillhör buddhism"],correct:3,explain:"Nirvana är ett buddhistiskt begrepp. Varken Mose eller Muhammed är kopplade till det."},
+  {id:55,del:"A",cat:"Mose och Muhammed",type:"mc",q:"'Fick i uppdrag att sprida Guds ord' – Mose, Muhammed eller båda?",opts:["Enbart Mose","Enbart Muhammed","Båda","Ingen"],correct:2,explain:"Båda fick i uppdrag att förmedla Guds budskap i sina respektive traditioner."},
+  {id:60,del:"B",cat:"Hinduism och buddhism",type:"mc",q:"Karma stämmer med…",opts:["Enbart hinduism","Enbart buddhism","Båda","Ingen av dem"],correct:2,explain:"Karma – att handlingars kvalitet påverkar framtida liv – finns i båda religionerna."},
+  {id:61,del:"B",cat:"Hinduism och buddhism",type:"mc",q:"'Den gyllene medelvägen' är ett begrepp inom…",opts:["Enbart hinduism","Enbart buddhism","Båda","Ingen"],correct:1,explain:"Siddharta Gautama lärde ut den gyllene medelvägen – att undvika extremer."},
+  {id:62,del:"B",cat:"Hinduism och buddhism",type:"mc",q:"Floden Ganges är helig inom…",opts:["Enbart hinduism","Enbart buddhism","Båda","Ingen"],correct:0,explain:"Ganges är helig inom hinduismen. Buddhism har inget speciellt förhållande till Ganges."},
+  {id:63,del:"B",cat:"Hinduism och buddhism",type:"mc",q:"'Slutmålet är att bli ett med Brahman' – vilken religion?",opts:["Buddhism","Hinduism","Islam","Kristendom"],correct:1,explain:"Moksha i hinduism innebär förening med det gudomliga Brahman."},
+  {id:64,del:"B",cat:"Hinduism och buddhism",type:"mc",q:"'Lärans hjul är symbol för den åttafaldiga vägen' – vilken religion?",opts:["Hinduism","Islam","Buddhism","Judendom"],correct:2,explain:"Dharmahjulet (dharmachakra) symboliserar den åttafaldiga vägen i buddhism."},
+  {id:70,del:"B",cat:"Etiska modeller",type:"mc",q:"Vilken etisk modell dömer handling som rätt/fel baserat på regler – oavsett konsekvenser?",opts:["Sinnelagsetik","Konsekvensetik","Pliktetik","Dygdetik"],correct:2,explain:"Pliktetik (regeletik) – handlingen är rätt eller fel i sig, oavsett vad som händer."},
+  {id:71,del:"B",cat:"Etiska modeller",type:"mc",q:"Vilken etisk modell bedömer handlingar utifrån deras följder?",opts:["Pliktetik","Sinnelagsetik","Konsekvensetik","Dygdetik"],correct:2,explain:"Konsekvensetik (effektetik) – konsekvenserna avgör om handlingen är rätt."},
+  {id:72,del:"B",cat:"Etiska modeller",type:"mc",q:"Vilken etisk modell fokuserar på avsikten/intentionen bakom en handling?",opts:["Pliktetik","Konsekvensetik","Dygdetik","Sinnelagsetik"],correct:3,explain:"Sinnelagsetik (avsiktsetik) – avsikten avgör om handlingen är god eller inte."},
+  {id:73,del:"B",cat:"Etiska modeller",type:"mc",q:"Vilken etisk modell utgår från personens karaktärsdrag och dygder?",opts:["Pliktetik","Konsekvensetik","Dygdetik","Sinnelagsetik"],correct:2,explain:"Dygdetik – personens egenskaper (dygder/moral) avgör om handlingen blir god."},
+  {id:74,del:"B",cat:"Etiska modeller",type:"mc",q:"'Barnkonventionen ger barn rätt till privatliv – pappan bör inte titta.' Vilket resonemang?",opts:["Konsekvensetik","Sinnelagsetik","Pliktetik","Dygdetik"],correct:2,explain:"Att hänvisa till en regel/rättighet är pliktetik."},
+  {id:75,del:"B",cat:"Etiska modeller",type:"mc",q:"'Om pappan inte tittar kan Ines råka illa ut.' Vilket resonemang?",opts:["Pliktetik","Konsekvensetik","Sinnelagsetik","Dygdetik"],correct:1,explain:"Att bedöma handlingen utifrån dess följder är konsekvensetik."},
+  {id:76,del:"B",cat:"Etiska modeller",type:"mc",q:"'Pappans syfte är att Ines ska lita på honom – han bör inte titta.' Vilket resonemang?",opts:["Pliktetik","Konsekvensetik","Sinnelagsetik","Dygdetik"],correct:2,explain:"Att handla utifrån en god avsikt oavsett konsekvens är sinnelagsetik."},
+  {id:77,del:"B",cat:"Etiska modeller",type:"mc",q:"Konsekvensetik kallas också…",opts:["Regeletik","Avsiktsetik","Effekt- eller resultatetik","Dygdetik"],correct:2,explain:"Konsekvensetik, effektetik och resultatetik är alla namn på samma modell."},
+  {id:78,del:"B",cat:"Etiska modeller",type:"mc",q:"Sinnelagsetik kallas också…",opts:["Regeletik","Avsiktsetik","Resultatetik","Dygdetik"],correct:1,explain:"Sinnelagsetik och avsiktsetik är samma modell – avsikten avgör om handlingen är god."},
+  {id:80,del:"B",cat:"Källkritik",type:"mc",q:"Vad innebär 'tendens' i källkritik?",opts:["Hur gammal källan är","Källan har ett eget intresse eller agenda","Källan är oberoende","Var källan publicerades"],correct:1,explain:"Tendensgranskning handlar om att avgöra om källan har en vinklad bild pga eget intresse."},
+  {id:81,del:"B",cat:"Källkritik",type:"mc",q:"En fördel med religionskunskapsboken som källa om islamisk bön är…",opts:["Den är anonym","Skriven av en muslim","Granskad av ämnesexperter","Den är alltid ny"],correct:2,explain:"Läroböcker granskas av ämnesexperter och lärare, vilket ökar trovärdigheten."},
+  {id:82,del:"B",cat:"Källkritik",type:"mc",q:"En nackdel med en privatpersons vittnesmål som källa om islamisk bön är…",opts:["Hon vet ingenting","Hon representerar sin personliga praktik, inte hela islam","Hon ljuger","Hon är oseriös"],correct:1,explain:"En persons erfarenhet representerar inte hela en religion med miljarder utövare."},
+  {id:83,del:"B",cat:"Källkritik",type:"mc",q:"SVT:s dokumentär är trovärdig för att…",opts:["SVT alltid intervjuar muslimer","SVT är ett public service-bolag med krav på objektivitet","Den alltid är aktuell","Dokumentärer aldrig har fel"],correct:1,explain:"SVT har krav på objektivitet och en ansvarig utgivare, vilket ökar trovärdigheten."},
+  {id:90,del:"B",cat:"Heliga texter",type:"mc",q:"'…ni får äta och dricka tills gryningsljuset syns. Återuppta då fastan…' – vilken religion?",opts:["Kristendom – fasta","Islam – ramadan","Judendom – sabbat","Buddhism – nirvana"],correct:1,explain:"Texten beskriver reglerna för ramadanfastan inom islam."},
+  {id:91,del:"B",cat:"Heliga texter",type:"mc",q:"'Sex dagar skall du arbeta, men den sjunde dagen skall du upphöra.' – vilken religion?",opts:["Islam","Kristendom","Judendom","Hinduism"],correct:2,explain:"Texten handlar om sabbat och är hämtad från Torah."},
+  {id:92,del:"B",cat:"Heliga texter",type:"mc",q:"'Kämpa för Guds sak mot dem som för krig mot er, men var inte de första som griper till vapen.' – vilket begrepp?",opts:["Kristendom – korståg","Islam – jihad","Judendom – försvar","Buddhism – ahimsa"],correct:1,explain:"Texten handlar om jihad (kamp på Guds väg) och är hämtad från Koranen."},
+  {id:93,del:"B",cat:"Heliga texter",type:"mc",q:"'Det finns ej något lidande för den som avslutat sin resa, som är utan sorg…' – vilken religion?",opts:["Islam","Hinduism","Kristendom","Buddhism"],correct:3,explain:"Texten handlar om nirvana – buddhismens slutliga mål."},
+  {id:95,del:"B",cat:"Islam – de fem pelarna",type:"mc",q:"Mot vilken stad vänder man sig när man ber inom islam?",opts:["Medina","Jerusalem","Bagdad","Mecka"],correct:3,explain:"Muslimer vänder sig mot Mecka (mer specifikt mot Kaba) vid bönen."},
+  {id:96,del:"B",cat:"Islam – de fem pelarna",type:"mc",q:"Vilken dag i veckan är viktigast att gå till moskén för bön?",opts:["Lördag","Söndag","Fredag","Måndag"],correct:2,explain:"Fredagsbönen (jum'ah) är islams viktigaste gemensamma bön i moskén."},
+  {id:97,del:"B",cat:"Islam – de fem pelarna",type:"mc",q:"Vad kallas välgörenhetsavgiften inom islam?",opts:["Hajj","Salah","Zakat","Sawm"],correct:2,explain:"Zakat (almoseskatt) är en av de fem pelarna – att ge en del av sin rikedom till behövande."},
+  {id:100,del:"B",cat:"Livsåskådningar",type:"mc",q:"Vad stämmer bäst med sekulär humanism?",opts:["Tron på återfödelse","Vetenskap och förnuft vägleder snarare än religion","Treenigheten","Vallfärd till helig plats"],correct:1,explain:"Sekulär humanism betonar mänskligt förnuft och vetenskap framför religion."},
+  {id:101,del:"B",cat:"Livsåskådningar",type:"mc",q:"'Allt levande ska behandlas med respekt. Karma påverkar nästa liv. Slutmålet är Nirvana.' – vilken?",opts:["Hinduism","Islam","Buddhism","Kristendom"],correct:2,explain:"Respekt för allt liv, karma och nirvana som slutmål är central buddhistisk lära."},
+
+  // ÖPPNA FRÅGOR
+  {id:200,del:"A",cat:"Källkritik – öppen fråga",type:"open",
+   context:"Klass 9B diskuterar en skoluppgift i en chattgrupp. Hugo ska skriva om bönen inom islam och har hittat motstridiga uppgifter:\n\nHugo: \"I religionskunskapsboken står det att muslimer ska be 5 gånger om dagen, men Mehdis mamma – som är muslim – ber bara 3 gånger. Nån som vet?\"\n\nBella: \"Om Mehdis mamma säger så, så är det väl så. Hon borde ju veta! Det står nog fel i boken!\"\n\nNike: \"Hittade information på en internetsida för shiamuslimer i Sverige om att man kan slå ihop vissa böner så att det totalt blir tre istället för fem.\"\n\nSanna: \"Jag kollade SVT Play och hittade en dokumentär om muslimer – där bad dom fem gånger om dagen. De flesta i alla fall, men vissa bad inte alls.\"\n\nDe fyra källorna:\n• Källa 1: Religionskunskapsboken från 2017\n• Källa 2: Mehdis mamma (troende muslim)\n• Källa 3: Internetsida för shiamuslimer i Sverige\n• Källa 4: Dokumentär på SVT Play från 2017",
+   q:"Välj tre av källorna ovan. Resonera källkritiskt och motivera vilka fördelar och nackdelar de tre källorna har när det gäller TROVÄRDIGHETEN.\n\nResonemanget ska innehålla 2 fördelar och 2 nackdelar med varje källa.",
+   note:"OBS: Bedöm trovärdigheten – inte om källan är lättläst eller enkel att hitta.",
+   criteria:"Nivå E: Resonerar om trovärdighet. Använder 2 källor och anger minst 1 motiverad fördel ELLER nackdel per källa.\n\nNivå C: Minst 2 källor. Anger minst 1 motiverad fördel OCH 1 nackdel per källa. För minst 1 källa anges ytterligare en fördel eller nackdel.\n\nNivå A: 3 källor. Anger minst 1 motiverad fördel OCH 1 nackdel per källa. För minst 2 källor anges ytterligare en fördel eller nackdel.",
+   examples:{E:"Källa 2 (Mehdis mamma): Fördel – hon är troende muslim och vet förmodligen mycket om sin religion. Nackdel – alla muslimer kan be olika mycket, hon representerar bara sig själv.\n\nKälla 1 (Religionskunskapsboken): Fördel – experter skriver oftast läroböcker. Nackdel – kan hinna bli inaktuell.",C:"Källa 2: FÖRDEL – Mehdis mamma är muslim och har förmodligen läst Koranen. NACKDEL – hon kan vara vinklad och vilja göra religionen mer vardaglig.\n\nKälla 3: FÖRDEL – skriven av aktiva muslimer med insiderkunskap. NACKDEL – handlar bara om shiamuslimer, inte sunni.\n\nKälla 4: FÖRDEL – SVT är ett public service-bolag som ska vara objektivt. NACKDEL – kan inte täcka hur alla muslimer i världen ber.",A:"Källa 1: FÖRDEL 1 – Granskad i flera led av experter. FÖRDEL 2 – Läraren har valt boken och anser den trovärdig. NACKDEL – kan inte ta med all information om hur olika muslimer ber.\n\nKälla 3: FÖRDEL – skriven av aktiva shiamuslimer med förstahandskunskap. NACKDEL – representerar bara shiaislam, inte sunni.\n\nKälla 4: FÖRDEL 1 – SVT har en ansvarig utgivare. FÖRDEL 2 – SVT är public service med krav på objektivitet. NACKDEL – väljer vad som tas med och kan ge en vinklad bild."}},
+
+  {id:201,del:"A",cat:"Etik – öppen fråga",type:"open",
+   context:"I maj 2013 lämnade Edward Snowden sitt hem i USA och åkte till Hongkong. Han hade tagit med sig 200 000 hemligstämplade dokument från sin arbetsplats NSA (USA:s säkerhetsmyndighet). Dokumenten visade att USA hade spionerat på både privatpersoner, kända personer och politiker över hela världen. Han lämnade dokumenten till en journalist för att alla skulle få veta vad USA hade gjort.\n\nSnowden har inte haft några ekonomiska fördelar av avslöjandet. Han lever nu i landsflykt i Ryssland och riskerar ett mycket strängt straff om han återvänder till USA, kanske dödsstraff. En del ser honom som landsförrädare medan andra ser honom som en sanningssägare och hjälte.",
+   q:"Argumentera för att det kan vara BÅDE ansvarsfullt och oansvarigt av Snowden att lämna ut den topphemliga informationen.\n\nFörtydliga dina argument med exempel, förklaringar eller konsekvenser.",
+   note:"Det räcker med ett argument för varje sida.\nDu kan använda meningarna:\n\"Det Snowden gjorde var ansvarsfullt för att…\"\n\"Det Snowden gjorde var oansvarigt för att…\"",
+   criteria:"Nivå E: Minst ett relevant argument för ansvarsfullt OCH ett för oansvarigt. Minst ett argument förtydligas med ett exempel eller en konsekvens.\n\nNivå C: Argumenten för båda sidor förtydligas med exempel/konsekvenser. Viss problematisering.\n\nNivå A: Välunderbyggda argument för båda sidor med tydliga exempel. Nyanserad problematisering.",
+   examples:{E:"Ansvarsfullt: Det Snowden gjorde var ansvarsfullt för att han visade att USA spionerade på vanliga medborgare utan deras vetskap. Han tog ett ansvar mot folket.\n\nOansvarigt: Det Snowden gjorde var oansvarigt för att han bröt mot sin tystnadsplikt och sina avtal med NSA, och kan ha skadat viktiga säkerhetsoperationer.",C:"Ansvarsfullt: Snowden visade att USA i hemlighet massövervakade miljontals oskyldiga medborgare – ett brott mot grundläggande rättigheter. Avslöjandet ledde till en viktig global debatt om integritet.\n\nOansvarigt: Han bröt mot sin tystnadsplikt och lojalitet mot sin arbetsgivare. Det är komplext – det kan vara svårt att avgöra exakt vilka konsekvenser hans handlande fick.",A:"Ansvarsfullt: Snowden avslöjade massövervakning av oskyldiga medborgare – ett brott mot fri- och rättigheter. Han handlade utan ekonomisk vinning och tog personlig risk. Man kan argumentera att det finns en moralisk plikt att avslöja statliga övergrepp.\n\nOansvarigt: Han bröt mot sitt anställningsavtal och det finns lagliga kanaler för visselblåsare som han inte använde. Om alla bröt mot avtal de tyckte var orättvisa skulle rättssamhället undermineras."}},
+
+  {id:202,del:"A",cat:"Etik – öppen fråga",type:"open",
+   context:"Rosa Parks var en afroamerikansk kvinna som tröttnade på att bli diskriminerad. På 1950-talet levde hon i södra USA och tog varje dag bussen till och från sitt arbete. De vita som åkte på bussen hade enligt lag förtur till sittplatserna.\n\nEn dag var bussen fullsatt och en vit man bad Rosa Parks att resa sig och lämna sittplatsen till honom. Hon vägrade att flytta på sig, vilket medförde att polisen kom och grep henne. Gripandet resulterade i omfattande protester. Drygt ett år senare beslutade USA:s högsta domstol att det var fel att behandla människor olika på bussarna.\n\nDe etiska modellerna:\n• Pliktetik – ser på handlingen i sig, om den är rätt eller fel (regler)\n• Konsekvensetik – ser på vilka följder handlingen får\n• Dygdetik – personens karaktärsdrag och dygder avgör\n• Sinnelagsetik (avsiktsetik) – en persons avsikter avgör om handlingen är god",
+   q:"Argumentera med hjälp av TVÅ etiska modeller om Rosa Parks GJORDE RÄTT och/eller FEL när hon vägrade resa sig under bussresan.\n\nFörtydliga varje argument med 2 exempel, förklaringar eller konsekvenser.",
+   note:"Visa gärna att SAMMA etiska modell kan ge argument för BÅDE att hon gjorde rätt och fel.",
+   criteria:"Nivå E: Hänvisar till en etisk modell. Resonemang om rätt ELLER fel. Förtydligat med ett exempel.\n\nNivå C: Hänvisar till två etiska modeller. Argumenterar för rätt OCH fel. Varje argument förtydligat med exempel.\n\nNivå A: Två etiska modeller, välunderbyggda argument. Problematisering – t.ex. hur samma modell ger argument för BÅDA sidor.",
+   examples:{E:"Pliktetik: Rosa Parks bröt mot en gällande lag – det finns en plikt att följa samhällets lagar. Ur pliktetikens synvinkel kan man hävda att hon gjorde fel.\n\nKonsekvensetik: Det hon gjorde ledde till en bussbojkott och till slut avskaffades segregationslagarna. Det var en god konsekvens för samhället – hon gjorde rätt.",C:"Pliktetik: En pliktetiker kan hävda att Rosa Parks GJORDE FEL eftersom hon bröt mot en gällande lag. Men samma pliktetiker kan hävda att hon GJORDE RÄTT eftersom det finns en högre moralisk plikt att inte acceptera diskriminering och behandla alla människor som lika värda.\n\nKonsekvensetik: Konsekvensen av hennes handlande var att en stor bussbojkott startade och att USA:s högsta domstol till slut förbjöd rasistisk diskriminering på bussar. De positiva konsekvenserna för miljoner afroamerikaner var enorma.",A:"Pliktetik: Å ena sidan bröt hon mot en gällande lag. Å andra sidan strider rasistiska lagar mot en fundamental plikt om alla människors lika värde – man kan hävda att vi har en plikt att INTE lyda orättvisa lagar. Samma modell ger alltså argument för båda sidor.\n\nKonsekvensetik: På kort sikt ledde handlingen till hennes arrestering. Men på lång sikt avskaffades segregationslagar och livsvillkoren förbättrades för miljontals människor. En konsekvensetiker bedömer att positiva konsekvenser starkt övervägde de negativa – men konsekvenserna var osäkra på förhand."}},
+
+  {id:203,del:"B",cat:"Etik – öppen fråga",type:"open",
+   context:"Den amerikanske människorättskämpen Martin Luther King höll flera kända tal. Ett av dessa handlade om att:\n\n\"Människor som gör onda handlingar är inte det största problemet. Problemet är istället alla andra som inte säger ifrån när något är fel.\"",
+   q:"Argumentera för hur man BÅDE KAN HÅLLA MED och INTE HÅLLA MED om Martin Luther Kings uttalande.\n\nSkriv 2 argument som båda förtydligas med 2 förklaringar, konsekvenser eller exempel – från din vardag OCH från aktuella eller historiska händelser.",
+   note:"Argumentera för BÅDA sidor av påståendet.",
+   criteria:"Nivå E: Ett argument för att man kan hålla med OCH ett för att man inte kan. Minst ett förtydligat.\n\nNivå C: Båda sidor argumenteras med exempel från vardag OCH historiska händelser.\n\nNivå A: Välunderbyggda argument för båda sidor. Problematisering av vad uttalandet kräver av individen.",
+   examples:{E:"Man kan hålla med: Under Förintelsen möjliggjorde tystnaden från majoriteten massmorden. Om fler hade sagt ifrån hade situationen kunnat se annorlunda ut.\n\nMan kan inte hålla med: Det är inte alltid säkert att säga ifrån. I en diktatur kan den som protesterar hamna i fängelse.",C:"Man kan hålla med: Om ingen säger ifrån kan orättvisan fortgå. Under apartheid valde många vita att tiga – detta möjliggjorde systemet. I vardagen: om ingen säger till den som mobbar, fortsätter mobbningen.\n\nMan kan inte hålla med: Påståendet riskerar att flytta skulden från förövarna till de passiva. En ung jude i Nazityskland riskerade döden om hen sade ifrån.",A:"Man kan hålla med: MLKs poäng är att passivitet möjliggör ondska (bystander-effekten). Under Förintelsen ignorerade majoriteten av européerna vad som hände. På individnivå: om ingen i klassen säger ifrån mot mobbaren, fortsätter mobbningen trots att alla ser.\n\nMan kan inte hålla med: Påståendet riskerar att lägga skulden på de passiva snarare än på förövarna. Det kan vara oskäligt att kräva civilkurage av alla – civilkurage förutsätter att det finns en rimlig möjlighet att agera utan livsrisk."}},
+
+  {id:204,del:"B",cat:"Livsfrågor – öppen fråga",type:"open",
+   context:"Utanförskap handlar om att stå utanför en gemenskap.\n\nI boken 'Jag är Zlatan' berättar fotbollsspelaren Zlatan Ibrahimovic bland annat om utanförskap. Han beskriver hur han under sin uppväxt var en del av en gemenskap i förorten Rosengård, men i andra sammanhang kunde känna sig utanför och inte passa in.\n\nVälj 2 av dessa ord att utgå från:\n  etnicitet  |  sexuell läggning  |  religion  |  ekonomi\n\n(etnicitet = geografiskt och kulturellt ursprung)",
+   q:"Resonera om varför människor kan uppleva utanförskap och om hur deras liv på olika sätt kan påverkas NEGATIVT och i VISSA FALL POSITIVT av utanförskap.\n\nAnge exempel/förklaringar och FYRA konsekvenser. Utgå från 2 av orden ovan.",
+   note:"Glöm inte att inkludera BÅDE negativa och positiva konsekvenser.",
+   criteria:"Nivå E: Resonerar om varför utanförskap uppstår (utifrån 1 ord) och anger 2 konsekvenser med förklaringar.\n\nNivå C: Resonerar utifrån 2 ord. Anger 4 konsekvenser (negativa och positiva) med förklaringar.\n\nNivå A: Välunderbyggt resonemang utifrån 2 ord. 4 konsekvenser med tydliga exempel. Nyanserat.",
+   examples:{E:"På grund av etnicitet kan man uppleva utanförskap om man ser annorlunda ut eller har ett annat modersmål. En negativ konsekvens kan vara att man känner sig ensam. En positiv konsekvens kan vara att man skapar starka band med sin egen grupp.",C:"Etnicitet: Man kan uppleva utanförskap om man tillhör en minoritetsgrupp. En negativ konsekvens är diskriminering på arbetsmarknaden. En annan negativ konsekvens är psykisk ohälsa. En positiv konsekvens kan vara stärkt kulturell identitet och tätt nätverk.\n\nReligion: Om man tillhör en minoritetsreligion kan man mötas av fördomar. En positiv konsekvens kan vara att utanförskapet stärker gemenskapen inom den egna religiösa gruppen.",A:"Etnicitet: En person med annan etnisk bakgrund kan uppleva utanförskap trots att hen är född i Sverige. En negativ konsekvens är strukturell diskriminering – färre kallas till jobbintervjuer med utländskt klingande namn. En annan negativ konsekvens är identitetskonflikt. En positiv konsekvens kan vara tvåkulturell kompetens som är värdefull globalt. En annan positiv konsekvens kan vara att utanförskapet driver fram engagemang för förändring – som för Zlatan.\n\nUtanförskap kan upplevas olika beroende på om man är i majoritets- eller minoritetsposition."}},
+];
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+const CATS = [...new Set(QS.map(q => q.cat))];
+
+const state = {
+  screen: 'start',
+  mode: 'all',
+  selCats: new Set(CATS),
+  quiz: [],
+  idx: 0,
+  chosen: null,
+  results: [],
+  openPhase: 'write',
+  openText: '',
+  openShowEx: null,
+  selfGrade: null,
+  showReview: false,
+};
+
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function getPool() {
+  if (state.mode === 'A') return QS.filter(q => q.del === 'A');
+  if (state.mode === 'B') return QS.filter(q => q.del === 'B');
+  if (state.mode === 'custom') return QS.filter(q => state.selCats.has(q.cat));
+  return QS;
+}
+
+function startQuiz() {
+  const pool = getPool();
+  const mc = shuffle(pool.filter(q => q.type === 'mc')).slice(0, 12);
+  const open = shuffle(pool.filter(q => q.type === 'open')).slice(0, Math.min(3, pool.filter(q => q.type === 'open').length));
+  state.quiz = shuffle([...mc, ...open]);
+  state.idx = 0;
+  state.chosen = null;
+  state.results = [];
+  state.openPhase = 'write';
+  state.openText = '';
+  state.openShowEx = null;
+  state.selfGrade = null;
+  state.screen = 'quiz';
+  render();
+}
+
+function nextQuestion() {
+  if (state.idx + 1 >= state.quiz.length) {
+    state.screen = 'result';
+    state.showReview = false;
+  } else {
+    state.idx++;
+    state.chosen = null;
+    state.openPhase = 'write';
+    state.openText = '';
+    state.openShowEx = null;
+    state.selfGrade = null;
+  }
+  render();
+}
+
+function canGoNext() {
+  const q = state.quiz[state.idx];
+  if (!q) return false;
+  if (q.type === 'mc') return state.chosen !== null;
+  return state.selfGrade !== null;
+}
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+function render() {
+  const app = document.getElementById('app');
+  if (state.screen === 'start') app.innerHTML = renderStart();
+  else if (state.screen === 'quiz') app.innerHTML = renderQuiz();
+  else if (state.screen === 'result') app.innerHTML = renderResult();
+  attachEvents();
+}
+
+function footer() {
+  return `<div class="footer">
+    <p>Skapad av <strong>Lisa Eriksson</strong> utifrån gamla offentliga nationella prov samt material från kurser i religionsvetenskap.</p>
+    <p>Tips på förbättringar eller frågor? Hör av dig på
+      <a href="https://www.instagram.com/solisaeriksson" target="_blank">Instagram @solisaeriksson</a>
+      eller <a href="https://www.linkedin.com/in/lisa-eriksson-34989bb6" target="_blank">LinkedIn Lisa Eriksson</a></p>
+  </div>`;
+}
+
+function renderStart() {
+  const modeOptions = [
+    ['all', 'Blanda fritt – Delprov A och B'],
+    ['A', 'Fokus på Delprov A'],
+    ['B', 'Fokus på Delprov B'],
+    ['custom', 'Välj specifika kategorier'],
+  ];
+  const cats = state.mode === 'custom' ? `
+    <div style="margin-top:12px">
+      <p style="font-size:11px;color:#888;margin:0 0 8px;text-transform:uppercase;letter-spacing:.1em">Kategorier</p>
+      <div>${CATS.map(cat => `<button class="cat-btn${state.selCats.has(cat) ? ' active' : ''}" data-cat="${cat}">${cat}</button>`).join('')}</div>
+    </div>` : '';
+
+  return `
+    <div style="text-align:center;margin-bottom:2rem">
+      <div style="font-size:11px;letter-spacing:.15em;color:#888;text-transform:uppercase;margin-bottom:6px">Övningssida inför nationellt prov åk 9</div>
+      <h1>Religionskunskap</h1>
+      <p style="font-size:13px;color:#666;margin:0">Faktafrågor + öppna frågor med exempelsvar ur Skolverkets bedömningsanvisningar</p>
+    </div>
+    <div class="card">
+      <p style="font-size:11px;font-weight:bold;color:#888;margin:0 0 10px;text-transform:uppercase;letter-spacing:.1em">Välj vad du vill träna på</p>
+      ${modeOptions.map(([m, label]) => `<button class="btn-mode${state.mode === m ? ' active' : ''}" data-mode="${m}">${state.mode === m ? '▸ ' : ''}${label}</button>`).join('')}
+      ${cats}
+    </div>
+    <div style="background:#f9f8f5;border-radius:8px;padding:10px 14px;margin-bottom:1.5rem;font-size:12px;color:#666;line-height:1.6">
+      Varje prov: <strong style="color:#1a1a1a">12 faktafrågor + upp till 3 öppna frågor</strong>.<br>
+      För öppna frågor: skriv ditt svar → jämför med exempelsvar → självbedöm din nivå.
+    </div>
+    <button class="btn-primary" id="startBtn">Starta provet</button>
+    ${footer()}`;
+}
+
+function renderQuiz() {
+  const q = state.quiz[state.idx];
+  const pct = Math.round((state.idx / state.quiz.length) * 100);
+  const isOpen = q.type === 'open';
+
+  const header = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+      <span style="font-size:12px;color:#888">Fråga ${state.idx + 1} av ${state.quiz.length}</span>
+      <div>
+        <span class="pill ${q.del === 'A' ? 'pill-blue' : 'pill-amber'}">Delprov ${q.del}</span>
+        ${isOpen ? '<span class="pill pill-amber" style="margin-left:4px">Öppen fråga</span>' : ''}
+      </div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>`;
+
+  const ctx = isOpen && q.context ? `<div class="ctx-box"><div class="ctx-label">Läs noggrant – du behöver denna information för att svara</div><div class="ctx-text">${q.context}</div></div>` : '';
+
+  const qCard = `<div class="card"><div style="font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#888;margin-bottom:8px">${q.cat}</div><p style="font-size:${isOpen ? 15 : 17}px;line-height:1.65;margin:0;white-space:pre-wrap;font-weight:bold">${q.q}</p></div>`;
+
+  const body = isOpen ? renderOpenQuestion(q) : renderMCQuestion(q);
+  const nextBtn = canGoNext() ? `<button class="btn-primary" id="nextBtn">${state.idx + 1 >= state.quiz.length ? 'Se resultat' : 'Nästa fråga →'}</button>` : '';
+
+  return header + ctx + qCard + body + nextBtn;
+}
+
+function renderMCQuestion(q) {
+  const opts = q.opts.map((opt, i) => {
+    let cls = 'opt-btn';
+    let circleStyle = '';
+    if (state.chosen !== null) {
+      if (i === q.correct) { cls += ' correct'; circleStyle = 'border-color:#085041'; }
+      else if (i === state.chosen) { cls += ' wrong'; circleStyle = 'border-color:#791f1f'; }
+    }
+    const disabled = state.chosen !== null ? 'disabled' : '';
+    return `<button class="${cls}" data-opt="${i}" ${disabled}>
+      <span class="opt-circle" style="${circleStyle}">${['A','B','C','D'][i]}</span>
+      <span style="line-height:1.5">${opt}</span>
+    </button>`;
+  }).join('');
+
+  const fb = state.chosen !== null ? `
+    <div class="feedback-box ${state.chosen === q.correct ? 'feedback-correct' : 'feedback-wrong'}">
+      <div class="feedback-title" style="color:${state.chosen === q.correct ? '#085041' : '#791f1f'}">
+        ${state.chosen === q.correct ? 'Rätt svar!' : 'Fel – rätt svar: ' + q.opts[q.correct]}
+      </div>
+      <div class="feedback-explain">${q.explain}</div>
+    </div>` : '';
+
+  return opts + fb;
+}
+
+function renderOpenQuestion(q) {
+  if (state.openPhase === 'write') {
+    const note = q.note ? `<div class="note-box">${q.note}</div>` : '';
+    return `${note}
+      <label style="display:block;font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:.1em;color:#555;margin-bottom:8px">Ditt svar</label>
+      <textarea class="answer-field" id="openTextarea" placeholder="Skriv ditt svar här. Ta god tid på dig och läs bakgrundsinformationen igen om det behövs.">${state.openText}</textarea>
+      <div class="char-count">
+        <span id="charCount">${state.openText.length} tecken</span>
+        <span>Skriv klart innan du skickar in</span>
+      </div>
+      <button class="btn-primary" id="submitOpenBtn">Jag är klar – visa bedömningskriterier och exempelsvar</button>`;
+  }
+
+  // Feedback phase
+  const note = q.note ? `<div class="note-box">${q.note}</div>` : '';
+  const exColors = {E:['ex-box-E','ex-label-E'],C:['ex-box-C','ex-label-C'],A:['ex-box-A','ex-label-A']};
+  const exBox = state.openShowEx ? `
+    <div class="ex-box ${exColors[state.openShowEx][0]}">
+      <div class="ex-label ${exColors[state.openShowEx][1]}">Exempelsvar – nivå ${state.openShowEx}</div>
+      <div class="ex-text">${q.examples[state.openShowEx]}</div>
+    </div>` : '';
+
+  const gradeSection = state.selfGrade ? `
+    <div style="background:#eaf3de;border:1px solid #9fe1cb;border-radius:8px;padding:10px 14px">
+      <p style="margin:0;font-size:14px;color:#085041;font-weight:bold">Du bedömde ditt svar som: ${state.selfGrade}</p>
+    </div>` : `
+    <p style="font-size:13px;color:#555;margin-bottom:8px;font-weight:bold">Vilken nivå bedömer du att ditt svar håller?</p>
+    <div style="display:flex;gap:8px">
+      ${['E','C','A','Under E'].map(g => `<button class="grade-btn" data-grade="${g}">${g}</button>`).join('')}
+    </div>`;
+
+  return `${note}
+    <div class="my-answer-box">
+      <div class="my-answer-label">Ditt svar</div>
+      <div class="my-answer-text">${state.openText}</div>
+    </div>
+    <div class="crit-box">
+      <div class="crit-label">Bedömningskriterier (ur Skolverkets bedömningsanvisning)</div>
+      <div class="crit-text">${q.criteria}</div>
+    </div>
+    <p style="font-size:13px;color:#555;margin-bottom:8px">Jämför ditt svar med exempelsvar. Klicka för att se varje nivå:</p>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <button class="ex-btn${state.openShowEx==='E' ? ' active-E' : ''}" data-ex="E">Visa nivå E</button>
+      <button class="ex-btn${state.openShowEx==='C' ? ' active-C' : ''}" data-ex="C">Visa nivå C</button>
+      <button class="ex-btn${state.openShowEx==='A' ? ' active-A' : ''}" data-ex="A">Visa nivå A</button>
+    </div>
+    ${exBox}
+    <div style="margin-top:16px">${gradeSection}</div>`;
+}
+
+function renderResult() {
+  const mcRes = state.results.filter(r => r.type === 'mc');
+  const openRes = state.results.filter(r => r.type === 'open');
+  const correct = mcRes.filter(r => r.isCorrect).length;
+  const pct = mcRes.length ? Math.round((correct / mcRes.length) * 100) : 0;
+  const grade = pct >= 80 ? 'A' : pct >= 65 ? 'B' : pct >= 50 ? 'C' : 'EF';
+  const badgeCls = `result-badge result-badge-${grade}`;
+
+  const reviewItems = state.showReview ? state.results.map(r => {
+    if (r.type === 'mc') {
+      const borderColor = r.isCorrect ? '#9fe1cb' : '#f7c1c1';
+      const wrong = !r.isCorrect ? `<p style="font-size:12px;color:#791f1f;margin:2px 0">Ditt svar: ${r.q.opts[r.chosen]}</p>` : '';
+      return `<div class="review-item" style="border:1px solid ${borderColor}">
+        <span class="pill ${r.isCorrect ? 'pill-blue' : ''}" style="${r.isCorrect ? '' : 'background:#fcebeb;border-color:#f7c1c1;color:#791f1f'}">${r.isCorrect ? '✓' : '✗'}</span>
+        <div style="flex:1">
+          <p style="font-size:13px;line-height:1.4;margin:0 0 3px">${r.q.q}</p>
+          ${wrong}
+          <p style="font-size:12px;color:#085041;margin:0">Rätt: ${r.q.opts[r.q.correct]}</p>
+        </div>
+      </div>`;
+    } else {
+      return `<div class="review-open">
+        <div class="review-open-label">Öppen fråga · Självbedömning: ${r.grade}</div>
+        <p style="font-size:13px;line-height:1.4;margin:0">${r.q.q.split('\n')[0]}</p>
+      </div>`;
+    }
+  }).join('') : '';
+
+  const openSummary = openRes.length ? `<p style="font-size:14px;color:#666;margin:0">Öppna frågor (självbedömning): ${openRes.map(r => r.grade).join(', ')}</p>` : '';
+
+  return `
+    <div style="text-align:center;margin-bottom:1.5rem">
+      <div style="font-size:11px;letter-spacing:.15em;color:#888;text-transform:uppercase;margin-bottom:8px">Provresultat</div>
+      <div style="display:flex;justify-content:center">
+        <div class="${badgeCls}"><span style="font-size:28px;font-weight:bold">${grade === 'EF' ? 'E/F' : grade}</span></div>
+      </div>
+      <p style="font-size:20px;font-weight:bold;margin:12px 0 4px">${correct} av ${mcRes.length} faktafrågor rätt</p>
+      ${openSummary}
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card stat-green"><div class="stat-label">Rätt</div><div class="stat-value">${correct}</div></div>
+      <div class="stat-card stat-red"><div class="stat-label">Fel</div><div class="stat-value">${mcRes.length - correct}</div></div>
+      <div class="stat-card stat-blue"><div class="stat-label">Procent</div><div class="stat-value">${pct}%</div></div>
+    </div>
+    <button class="btn-secondary" id="reviewBtn">${state.showReview ? 'Dölj genomgång' : 'Granska alla svar'}</button>
+    <div id="reviewItems">${reviewItems}</div>
+    <div class="two-btn">
+      <button id="newQuizBtn" style="background:#085041;color:#fff;border:none">Nytt prov</button>
+      <button id="backBtn" style="background:#f5f5f3;color:#1a1a1a;border:1px solid #ccc">Byt kategori</button>
+    </div>
+    ${footer()}`;
+}
+
+// ── EVENTS ────────────────────────────────────────────────────────────────────
+function attachEvents() {
+  // Start screen
+  document.getElementById('startBtn')?.addEventListener('click', startQuiz);
+  document.querySelectorAll('[data-mode]').forEach(btn => {
+    btn.addEventListener('click', () => { state.mode = btn.dataset.mode; render(); });
+  });
+  document.querySelectorAll('[data-cat]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.cat;
+      if (state.selCats.has(cat)) { if (state.selCats.size > 1) state.selCats.delete(cat); }
+      else state.selCats.add(cat);
+      render();
+    });
+  });
+
+  // Quiz – MC
+  document.querySelectorAll('[data-opt]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (state.chosen !== null) return;
+      const i = parseInt(btn.dataset.opt);
+      const q = state.quiz[state.idx];
+      state.chosen = i;
+      state.results.push({ q, chosen: i, isCorrect: i === q.correct, type: 'mc' });
+      render();
+    });
+  });
+
+  // Quiz – open textarea
+  const ta = document.getElementById('openTextarea');
+  if (ta) {
+    ta.addEventListener('input', () => {
+      state.openText = ta.value;
+      const cc = document.getElementById('charCount');
+      if (cc) cc.textContent = ta.value.length + ' tecken';
+    });
+  }
+  document.getElementById('submitOpenBtn')?.addEventListener('click', () => {
+    if (state.openText.trim().length < 30) { alert('Skriv minst ett par meningar som svar.'); return; }
+    state.openPhase = 'feedback';
+    render();
+  });
+
+  // Example answer buttons
+  document.querySelectorAll('[data-ex]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.openShowEx = state.openShowEx === btn.dataset.ex ? null : btn.dataset.ex;
+      render();
+    });
+  });
+
+  // Self-grade buttons
+  document.querySelectorAll('[data-grade]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const q = state.quiz[state.idx];
+      state.selfGrade = btn.dataset.grade;
+      state.results.push({ q, grade: btn.dataset.grade, type: 'open' });
+      render();
+    });
+  });
+
+  // Next button
+  document.getElementById('nextBtn')?.addEventListener('click', nextQuestion);
+
+  // Result screen
+  document.getElementById('reviewBtn')?.addEventListener('click', () => { state.showReview = !state.showReview; render(); });
+  document.getElementById('newQuizBtn')?.addEventListener('click', startQuiz);
+  document.getElementById('backBtn')?.addEventListener('click', () => { state.screen = 'start'; render(); });
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
